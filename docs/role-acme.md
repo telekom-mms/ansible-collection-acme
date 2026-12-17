@@ -48,10 +48,11 @@ Feel free to contribute more DNS or HTTP APIs :)
 
 ## Variables for dns-challenge
 
-| Variable          | Required | Default | Description                    |
-|-------------------|----------|---------|--------------------------------|
-| acme_dns_user     | yes      |         | Username to access the DNS api |
-| acme_dns_password | yes      |         | Password to access the DNS api |
+| Variable          | Required | Default | Description                                                              |
+|-------------------|----------|---------|--------------------------------------------------------------------------|
+| acme_dns_user     | yes      |         | Username to access the DNS api                                           |
+| acme_dns_password | yes      |         | Password to access the DNS api                                           |
+| acme_dns_api_key  | no       |         | API key to access the DNS api (at the moment only for autodns available) |
 
 ## Variables for Certificate Download
 
