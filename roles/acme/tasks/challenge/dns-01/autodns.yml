@@ -14,10 +14,8 @@
         body: { context: "4", user: "{{ acme_dns_user }}", password: "{{ acme_dns_password }}" }
       register: acme_login
 
-    - name: Add a new TXT record to the SAN domains using username and password
+    - name: Add a new TXT record to the SAN domains
       when:
-        - acme_dns_user is defined
-        - acme_dns_password is defined
         - acme_domain.subject_alt_name is defined
         # only runs if the challenge is run the first time, because then there is challenge_data
         - acme_challenge_data[item] is defined
@@ -42,38 +40,8 @@
             ]
           }
         headers:
-          Cookie: "{{ acme_login.set_cookie }}"
-      loop: "{{ acme_domain.subject_alt_name }}"
-
-    - name: Add a new TXT record to the SAN domains using API key
-      when:
-        - acme_dns_api_key is defined
-        - acme_domain.subject_alt_name is defined
-        # only runs if the challenge is run the first time, because then there is challenge_data
-        - acme_challenge_data[item] is defined
-      ansible.builtin.uri:
-        url: https://api.autodns.com/v1/zone/{{ acme_domain.zone }}/a.ns14.net
-        method: PATCH
-        body_format: json
-        body:
-          {
-            "origin": "{{ item }}",
-            "resourceRecordsAdd": [
-              {
-                # "remove" '*.' from entry when it occurs. without it it would try to create a
-                # record like _acme-challenge.*.example.com which is not allowed by AutoDNS
-                # see: https://jinja.palletsprojects.com/en/master/templates/#replace
-                # and: https://jbmoelker.github.io/jinja-compat-tests/filters/replace/#pattern
-                "name": "_acme-challenge.{{ item | replace('*.', '') }}",
-                "ttl": 60,
-                "type": "TXT",
-                "value": "{{ acme_challenge_data[item]['dns-01']['resource_value'] }}"
-              }
-            ]
-          }
-        headers:
-          X-Domainrobot-Api-Key: "{{ acme_dns_api_key }}"
-          Accept: "application/json"
+          Cookie: "{{ acme_login.set_cookie | default(omit) }}"
+          X-Domainrobot-Api-Key: "{{ acme_dns_api_key | default(omit) }}"
       loop: "{{ acme_domain.subject_alt_name }}"
 
     - name: Let the challenge be validated and retrieve the cert and intermediate certificate
@@ -98,10 +66,8 @@
       until: acme_certificate_validation is not failed
 
   always:
-    - name: Remove created SAN TXT records to keep DNS zone clean with autodns username and password
+    - name: Remove created SAN TXT records to keep DNS zone clean
       when:
-        - acme_dns_user is defined
-        - acme_dns_password is defined
         - acme_domain.subject_alt_name is defined
         # only runs if the challenge is run the first time, because then there is challenge_data
         - acme_challenge_data[item] is defined
@@ -122,32 +88,6 @@
             ]
           }
         headers:
-          Cookie: "{{ acme_login.set_cookie }}"
-      loop: "{{ acme_domain.subject_alt_name }}"
-
-    - name: Remove created SAN TXT records to keep DNS zone clean with autodns api key
-      when:
-        - acme_dns_api_key is defined
-        - acme_domain.subject_alt_name is defined
-        # only runs if the challenge is run the first time, because then there is challenge_data
-        - acme_challenge_data[item] is defined
-      ansible.builtin.uri:
-        url: https://api.autodns.com/v1/zone/{{ acme_domain.zone }}/a.ns14.net
-        method: PATCH
-        body_format: json
-        body:
-          {
-            "origin": "{{ item }}",
-            "resourceRecordsRem": [
-              {
-                "name": "_acme-challenge.{{ item | replace('*.', '') }}",
-                "ttl": 60,
-                "type": "TXT",
-                "value": "{{ acme_challenge_data[item]['dns-01']['resource_value'] }}"
-              }
-            ]
-          }
-        headers:
-          X-Domainrobot-Api-Key: "{{ acme_dns_api_key }}"
-          Accept: "application/json"
+          Cookie: "{{ acme_login.set_cookie | default(omit) }}"
+          X-Domainrobot-Api-Key: "{{ acme_dns_api_key | default(omit) }}"
       loop: "{{ acme_domain.subject_alt_name }}"
