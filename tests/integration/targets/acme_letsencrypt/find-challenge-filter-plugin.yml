@@ -451,3 +451,32 @@
               - "'*.example.org' in test_challenge"
               - "wildcard_data_different_token_with_challenge_data['challenge_data']['*.example.org']['dns-01'].resource_value == test_challenge['*.example.org']['dns-01'].resource_value"
               - "wildcard_data_different_token_with_challenge_data['challenge_data']['example.org']['dns-01'].resource_value == test_challenge['example.org']['dns-01'].resource_value"
+
+    # the azure provider takes subject_alt_name as a mapping of top_level/second_level lists (see docs/dns-challenge/azure.md)
+    - name: TEST-10-1 / dns-01 / azure / subject_alt_name with top_level and second_level
+      block:
+        - name: Set test_challenge
+          ansible.builtin.set_fact:
+            test_challenge: "{{ data_with_challenge_data | telekom_mms.acme.find_challenges('dns-01', 'azure', {'top_level': ['blahtest1.example.org'], 'second_level': ['blahtest2.example.org']}) }}"
+          register: set_fact_result
+        - name: Test assert TEST-10-1
+          ansible.builtin.assert:
+            that:
+              - "set_fact_result is not failed"
+              - "test_challenge | length == 2"
+              - "data_with_challenge_data['challenge_data']['blahtest1.example.org']['dns-01'] == test_challenge['blahtest1.example.org']['dns-01']"
+              - "data_with_challenge_data['challenge_data']['blahtest2.example.org']['dns-01'] == test_challenge['blahtest2.example.org']['dns-01']"
+
+    - name: TEST-10-2 / dns-01 / azure / subject_alt_name with top_level only
+      block:
+        - name: Set test_challenge
+          ansible.builtin.set_fact:
+            test_challenge: "{{ data_with_challenge_data | telekom_mms.acme.find_challenges('dns-01', 'azure', {'top_level': ['blahtest1.example.org', 'blahtest2.example.org']}) }}"
+          register: set_fact_result
+        - name: Test assert TEST-10-2
+          ansible.builtin.assert:
+            that:
+              - "set_fact_result is not failed"
+              - "test_challenge | length == 2"
+              - "data_with_challenge_data['challenge_data']['blahtest1.example.org']['dns-01'] == test_challenge['blahtest1.example.org']['dns-01']"
+              - "data_with_challenge_data['challenge_data']['blahtest2.example.org']['dns-01'] == test_challenge['blahtest2.example.org']['dns-01']"
