@@ -37,6 +37,7 @@
       community.crypto.acme_certificate:
         account_key_src: "{{ acme_account_key_path }}"
         account_email: "{{ acme_account_email }}"
+        modify_account: false
         csr: "{{ acme_csr_path }}"
         cert: "{{ acme_cert_path }}"
         fullchain: "{{ acme_fullchain_path }}"

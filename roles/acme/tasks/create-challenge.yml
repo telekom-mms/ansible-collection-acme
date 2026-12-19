@@ -4,10 +4,25 @@
     # e.g. acme_provider_path is "challenge/http-01/s3.yml" > dirname is "challenge/http-01" > basename is "http-01"
     challenge_type: "{{ acme_provider_path | dirname | basename }}"
   block:
+    # acme_certificate no longer creates or updates the account itself (modify_account: false),
+    # see https://github.com/telekom-mms/ansible-collection-acme/issues/263
+    - name: Make sure the acme account exists and uses the configured contact email
+      community.crypto.acme_account:
+        account_key_src: "{{ acme_account_key_path }}"
+        acme_directory: "{{ acme_directory }}"
+        acme_version: 2
+        state: present
+        terms_agreed: true
+        allow_creation: true
+        contact:
+          - "mailto:{{ acme_account_email }}"
+        validate_certs: "{{ acme_validate_certs | default(true) }}"
+
     - name: Create a challenge using a account key file for {{ acme_domain.certificate_name }}
       community.crypto.acme_certificate:
         account_key_src: "{{ acme_account_key_path }}"
         account_email: "{{ acme_account_email }}"
+        modify_account: false
         csr: "{{ acme_csr_path }}"
         cert: "{{ acme_cert_path }}"
         challenge: "{{ challenge_type }}"
