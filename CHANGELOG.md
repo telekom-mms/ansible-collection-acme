@@ -1,6 +1,6 @@
 # Changelog
 
-## [4.4.1](https://github.com/telekom-mms/ansible-collection-acme/tree/4.4.1) (2026-12-18)
+## [4.4.1](https://github.com/telekom-mms/ansible-collection-acme/tree/4.4.1) (2026-12-19)
 
 [Full Changelog](https://github.com/telekom-mms/ansible-collection-acme/compare/4.4.0...4.4.1)
 
@@ -8,8 +8,13 @@
 
 - add option to rerun validation if dns lookup hangs [\#58](https://github.com/telekom-mms/ansible-collection-acme/issues/58)
 
+**Closed issues:**
+
+- Remove Deprecation Warning\(s\) for community.crypto [\#263](https://github.com/telekom-mms/ansible-collection-acme/issues/263)
+
 **Merged pull requests:**
 
+- fix: create acme account with acme\_account and set modify\_account: false [\#264](https://github.com/telekom-mms/ansible-collection-acme/pull/264) ([AsadullahMaliyawala](https://github.com/AsadullahMaliyawala))
 - enhancement: allow login with autodns api key [\#261](https://github.com/telekom-mms/ansible-collection-acme/pull/261) ([beechesII](https://github.com/beechesII))
 - Update telekom-mms/.github digest to b39563e [\#260](https://github.com/telekom-mms/ansible-collection-acme/pull/260) ([renovate[bot]](https://github.com/apps/renovate))
 - Update nginx Docker digest to de707b1 [\#259](https://github.com/telekom-mms/ansible-collection-acme/pull/259) ([renovate[bot]](https://github.com/apps/renovate))
