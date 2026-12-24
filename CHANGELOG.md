@@ -1,6 +1,6 @@
 # Changelog
 
-## [4.4.1](https://github.com/telekom-mms/ansible-collection-acme/tree/4.4.1) (2026-12-19)
+## [4.4.1](https://github.com/telekom-mms/ansible-collection-acme/tree/4.4.1) (2026-12-24)
 
 [Full Changelog](https://github.com/telekom-mms/ansible-collection-acme/compare/4.4.0...4.4.1)
 
@@ -14,6 +14,8 @@
 
 **Merged pull requests:**
 
+- Update telekom-mms/.github digest to 15ef524 [\#266](https://github.com/telekom-mms/ansible-collection-acme/pull/266) ([renovate[bot]](https://github.com/apps/renovate))
+- Update nginx Docker digest to d7651a0 [\#265](https://github.com/telekom-mms/ansible-collection-acme/pull/265) ([renovate[bot]](https://github.com/apps/renovate))
 - fix: create acme account with acme\_account and set modify\_account: false [\#264](https://github.com/telekom-mms/ansible-collection-acme/pull/264) ([AsadullahMaliyawala](https://github.com/AsadullahMaliyawala))
 - enhancement: allow login with autodns api key [\#261](https://github.com/telekom-mms/ansible-collection-acme/pull/261) ([beechesII](https://github.com/beechesII))
 - Update telekom-mms/.github digest to b39563e [\#260](https://github.com/telekom-mms/ansible-collection-acme/pull/260) ([renovate[bot]](https://github.com/apps/renovate))
