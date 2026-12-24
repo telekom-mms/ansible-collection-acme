@@ -1,7 +1,9 @@
+from collections.abc import Mapping
+
 from ansible.errors import AnsibleError
 
 
-def find_challenges(challenge_response: dict, challenge_type: str, challenge_provider: str, expected_domains: list) -> dict:
+def find_challenges(challenge_response: dict, challenge_type: str, challenge_provider: str, expected_domains) -> dict:
     """
     1. check if all the expected domains are present in the challenge response
     2. construct and return the following dictionary out of the API response
@@ -13,6 +15,8 @@ def find_challenges(challenge_response: dict, challenge_type: str, challenge_pro
 
     if 'challenge_data' not in challenge_response or 'authorizations' not in challenge_response:
         raise AssertionError("Bogus API response: 'challenge_data'/'authorizations' missing.")
+
+    expected_domains = flatten_expected_domains(expected_domains)
 
     challenges = build_challenges(challenge_response, challenge_type, expected_domains)
     domains_in_response = find_domains_in_response(challenge_response, challenge_type)
@@ -36,6 +40,22 @@ def find_challenges(challenge_response: dict, challenge_type: str, challenge_pro
         raise AnsibleError(" // ".join(errors))
 
     return dict()
+
+
+def flatten_expected_domains(expected_domains) -> list:
+    """
+    the azure provider takes subject_alt_name as a mapping with the lists 'top_level' and 'second_level'
+    instead of a plain list of domains; merge both lists into one (like create-csr.yml does for the CSR)
+    """
+    if not isinstance(expected_domains, Mapping):
+        return expected_domains
+
+    domains = []
+    for key in ('top_level', 'second_level'):
+        for domain in expected_domains.get(key) or []:
+            if domain not in domains:
+                domains.append(domain)
+    return domains
 
 
 def find_domains_in_response(challenge_response: dict, challenge_type: str) -> set:
