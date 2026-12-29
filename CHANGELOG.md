@@ -1,12 +1,17 @@
 # Changelog
 
-## [4.4.1](https://github.com/telekom-mms/ansible-collection-acme/tree/4.4.1) (2026-12-24)
+## [4.4.1](https://github.com/telekom-mms/ansible-collection-acme/tree/4.4.1) (2026-12-29)
 
 [Full Changelog](https://github.com/telekom-mms/ansible-collection-acme/compare/4.4.0...4.4.1)
 
 **Implemented enhancements:**
 
 - add option to rerun validation if dns lookup hangs [\#58](https://github.com/telekom-mms/ansible-collection-acme/issues/58)
+
+**Fixed bugs:**
+
+- \[Bug\] error with top\_level variable after version update [\#192](https://github.com/telekom-mms/ansible-collection-acme/issues/192)
+- Fix find\_challenges for azure top\_level/second\_level subject\_alt\_name [\#262](https://github.com/telekom-mms/ansible-collection-acme/pull/262) ([AsadullahMaliyawala](https://github.com/AsadullahMaliyawala))
 
 **Closed issues:**
 
