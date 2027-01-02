@@ -11,6 +11,6 @@ jobs:
   release:
     # docs: https://github.com/telekom-mms/.github#release
     if: github.repository != '$TEMPLATE_REPOSITORY'
-    uses: telekom-mms/.github/.github/workflows/release.yml@15ef524d3f80224abf3acac2a5391f7ad5767db9 # main
+    uses: telekom-mms/.github/.github/workflows/release.yml@3786726cef350fe3488a2fd669c4c9574682bc56 # main
     secrets:
       GH_BRANCH_PROTECTION_APP_TOKEN: ${{ secrets.GH_BRANCH_PROTECTION_APP_TOKEN }}
